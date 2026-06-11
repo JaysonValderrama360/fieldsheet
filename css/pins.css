@@ -1,0 +1,80 @@
+.pin-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.pin-layer.add-mode {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+.pin {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.pin-inner {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid white;
+}
+
+.pin:hover .pin-inner,
+.pin.selected .pin-inner {
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+.pin.category-deficiency .pin-inner { background: var(--pin-deficiency); }
+.pin.category-safety .pin-inner { background: var(--pin-safety); color: #000; }
+.pin.category-general .pin-inner { background: var(--pin-general); }
+.pin.category-rfi .pin-inner { background: var(--pin-resolved); }
+
+.pin.status-resolved .pin-inner {
+    opacity: 0.5;
+}
+
+.pin.status-resolved .pin-inner::after {
+    content: '✓';
+    position: absolute;
+    font-size: 16px;
+}
+
+@keyframes pulse-ring {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+}
+
+.pin.unread::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    animation: pulse-ring 1.5s ease-out infinite;
+}

@@ -1,0 +1,11 @@
+:root {
+    --pin-deficiency: #ef4444;
+    --pin-safety: #eab308;
+    --pin-general: #3b82f6;
+    --pin-resolved: #22c55e;
+    --bg-dark: #1a1a1a;
+    --bg-panel: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: #404040;
+}

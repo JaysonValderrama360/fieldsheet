@@ -1,0 +1,106 @@
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.category-select {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    padding: 8px 16px;
+    border: 2px solid var(--border-color);
+    background: transparent;
+    color: var(--text-primary);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.category-btn:hover {
+    border-color: var(--text-secondary);
+}
+
+.category-btn.selected {
+    border-color: transparent;
+    font-weight: 600;
+}
+
+.category-btn[data-category="deficiency"].selected { background: var(--pin-deficiency); }
+.category-btn[data-category="safety"].selected { background: var(--pin-safety); color: #000; }
+.category-btn[data-category="general"].selected { background: var(--pin-general); }
+.category-btn[data-category="rfi"].selected { background: var(--pin-resolved); }
+
+textarea {
+    width: 100%;
+    min-height: 100px;
+    max-height: 250px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--pin-general);
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+}
+
+.btn-secondary {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: #505050;
+}
+
+.btn-primary {
+    background: var(--pin-general);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+}
+
+.btn-danger {
+    background: var(--pin-deficiency);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+.btn-success {
+    background: var(--pin-resolved);
+    color: white;
+}

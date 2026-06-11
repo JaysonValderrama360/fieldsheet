@@ -1,0 +1,106 @@
+/* Shapes dropdown menu */
+.shapes-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 0;
+    min-width: 150px;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.shapes-dropdown.active {
+    display: block;
+}
+
+.shapes-dropdown-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: background 0.2s;
+}
+
+.shapes-dropdown-item:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.shapes-dropdown-item.selected {
+    background: var(--pin-general);
+}
+
+/* Shape elements on PDF */
+.shape {
+    position: absolute;
+    pointer-events: auto;
+    cursor: move;
+    z-index: 20;
+}
+
+.shape svg {
+    width: 100%;
+    height: 100%;
+}
+
+.shape-arrow svg path {
+    fill: #ef4444;
+}
+
+.shape-rectangle svg rect {
+    fill: none;
+    stroke: #ef4444;
+    stroke-width: 3;
+}
+
+.shape-circle svg circle {
+    fill: none;
+    stroke: #ef4444;
+    stroke-width: 3;
+}
+
+/* Selected state with resize handles */
+.shape.selected {
+    outline: 2px dashed var(--pin-general);
+}
+
+.shape.selected::before,
+.shape.selected::after,
+.shape.selected .resize-handle-tl,
+.shape.selected .resize-handle-tr,
+.shape.selected .resize-handle-bl,
+.shape.selected .resize-handle-br {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--pin-general);
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.resize-handle-tl { top: -5px; left: -5px; cursor: nw-resize; }
+.resize-handle-tr { top: -5px; right: -5px; cursor: ne-resize; }
+.resize-handle-bl { bottom: -5px; left: -5px; cursor: sw-resize; }
+.resize-handle-br { bottom: -5px; right: -5px; cursor: se-resize; }
+
+/* Shape layer for click detection */
+.shape-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.shape-layer.shape-mode {
+    pointer-events: auto;
+    cursor: crosshair;
+}

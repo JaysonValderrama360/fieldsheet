@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FieldSheet - PDF Photo Markup</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/upload.css">
+    <link rel="stylesheet" href="css/pdf.css">
+    <link rel="stylesheet" href="css/pins.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/photos.css">
+    <link rel="stylesheet" href="css/stats.css">
+    <link rel="stylesheet" href="css/quick-preview.css">
+    <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="css/list-view.css">
+    <link rel="stylesheet" href="css/notes.css">
+    <link rel="stylesheet" href="css/shapes.css">
+    <link rel="stylesheet" href="css/drawings.css">
+    <link rel="stylesheet" href="css/labels.css">
+</head>
+<body>
+    <header class="app-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <h1>📋 FieldSheet</h1>
+            <span id="pdfName" style="font-size: 13px; color: var(--text-secondary); display: none;"></span>
+        </div>
+        <div class="header-actions">
+            <button class="btn-icon" id="addPinBtn" title="Add Pin (Photo + Notes)" style="display: none;">📍</button>
+            <button class="btn-icon" id="addNoteBtn" title="Add Note (Text Only)" style="display: none;">📝</button>
+            <button class="btn-icon" id="shapesBtn" title="Add Shapes" style="display: none;">🔷</button>
+            <button class="btn-icon" id="drawBtn" title="Freehand Draw" style="display: none;">✏️</button>
+            <button class="btn-icon" id="labelBtn" title="Add Text Label" style="display: none;">📌</button>
+            <button class="btn-icon" id="changePdfBtn" title="Change PDF" style="display: none;">📄</button>
+            <button class="btn-icon" id="listViewBtn" title="List View" style="display: none;">☰</button>
+        </div>
+    </header>
+
+    <main class="main-container" id="mainContainer">
+        <div class="upload-screen" id="uploadScreen">
+            <div class="upload-box" id="uploadBox">
+                <div class="upload-icon">📄</div>
+                <h2>Upload Construction Plan</h2>
+                <p>Upload a PDF to start adding photo points and notes</p>
+                <button class="upload-btn">Select PDF File</button>
+                <p class="upload-note">or drag and drop your PDF here</p>
+            </div>
+            <input type="file" id="pdfInput" accept=".pdf">
+        </div>
+
+        <div class="pdf-container" id="pdfContainer">
+        </div>
+    </main>
+
+    <div class="quick-preview" id="quickPreview">
+        <img src="" alt="" id="previewImage">
+        <p id="previewText"></p>
+    </div>
+
+    <div class="stats-bar" id="statsBar">
+        <div class="stat-item">
+            <span class="stat-dot" style="background: var(--pin-deficiency);"></span>
+            <span id="deficiencyCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-dot" style="background: var(--pin-safety);"></span>
+            <span id="safetyCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-dot" style="background: var(--pin-general);"></span>
+            <span id="generalCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-dot" style="background: var(--pin-resolved);"></span>
+            <span id="resolvedCount">0</span>
+        </div>
+    </div>
+
+    <div class="pdf-controls" id="pdfControls">
+        <button id="prevPage">◀</button>
+        <span id="pageInfo">1 / 1</span>
+        <button id="nextPage">▶</button>
+    </div>
+
+    <div class="modal-overlay" id="pinModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <h2 id="modalTitle">Add Photo Point</h2>
+                    <span class="status-badge status-open" id="statusBadge">OPEN</span>
+                </div>
+                <button class="btn-icon" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Category</label>
+                    <div class="category-select">
+                        <button class="category-btn selected" data-category="deficiency">🔴 Deficiency</button>
+                        <button class="category-btn" data-category="safety">🟡 Safety</button>
+                        <button class="category-btn" data-category="general">🔵 General</button>
+                        <button class="category-btn" data-category="rfi">🟢 RFI</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes / Comments</label>
+                    <textarea id="notesField" placeholder="Add your notes and comments here..."></textarea>
+                </div>
+
+                <div class="photo-section">
+                    <label>Photos (max 5)</label>
+                    <div class="photo-grid" id="photoGrid">
+                        <div class="photo-add" id="addPhotoBtn">
+                            <span>📷</span>
+                            <small>Add Photo</small>
+                        </div>
+                    </div>
+                    <input type="file" id="photoInput" accept="image/*" multiple capture="environment">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button class="btn btn-danger" id="deleteBtn" style="display: none;">Delete</button>
+                <button class="btn btn-success" id="resolveBtn" style="display: none;">Mark Resolved</button>
+                <button class="btn btn-primary" id="saveBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="listModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>All Photo Points</h2>
+                <button class="btn-icon" id="closeListModal">✕</button>
+            </div>
+            <div class="modal-body" id="listContainer">
+                <div class="empty-state">
+                    <h3>No photo points yet</h3>
+                    <p>Click the 📍 button and tap on the PDF to add your first photo point.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="photo-viewer" id="photoViewer">
+        <button class="photo-viewer-close" id="closePhotoViewer">✕</button>
+        <img src="" alt="" id="viewerImage">
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

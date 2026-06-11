@@ -1,0 +1,80 @@
+.main-container {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: auto;
+    background: #0a0a0a;
+}
+
+.pdf-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100%;
+}
+
+.pdf-container.has-pdf {
+    display: flex;
+}
+
+.pdf-page-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    background: white;
+}
+
+.pdf-page-wrapper canvas {
+    display: block;
+}
+
+.pdf-controls {
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-panel);
+    padding: 8px 16px;
+    border-radius: 24px;
+    display: flex;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 50;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.pdf-controls.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pdf-controls button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-controls button:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.pdf-controls span {
+    font-size: 14px;
+    color: var(--text-secondary);
+    min-width: 50px;
+    text-align: center;
+}
